@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<main class="wrap"><form method="post" class="glass card form" style="max-width:420px;margin:20vh auto">
+<h2>Admin sign in</h2>{% if err %}<p class="tag warn">{{ err }}</p>{% endif %}
+<label>Username<input name="username" required autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="pill primary">Sign in</button></form></main>{% endblock %}

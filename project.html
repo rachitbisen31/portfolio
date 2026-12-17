@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ p.title }}{% endblock %}{% block body %}
+<main class="wrap detail"><a class="pill sm" href="/#projects">Back to projects</a>
+<h1>{{ p.title }}</h1>{% if p.is_placeholder %}<span class="tag warn">Placeholder project</span>{% endif %}
+<div class="glass card"><h3>Overview</h3><p>{{ p.summary }}</p></div>
+<div class="grid"><div class="glass card"><h3>Problem statement</h3><p>{{ p.problem }}</p></div>
+<div class="glass card"><h3>Solution</h3><p>{{ p.solution }}</p></div></div>
+<div class="glass card"><h3>Features</h3><ul>{% for f in p.features.splitlines() if f.strip() %}<li>{{ f }}</li>{% endfor %}</ul></div>
+<div class="glass card"><h3>Technology stack</h3><div class="chips">{% for t in p.tech.split(',') if t.strip() %}<span class="chip">{{ t.strip() }}</span>{% endfor %}</div></div>
+{% set shots = p.screenshots.splitlines() | select | list %}{% if shots %}<div class="glass card"><h3>Screenshots</h3><div class="grid">{% for u in shots %}<img class="shot" src="{{ u }}" alt="{{ p.title }} screenshot" loading="lazy">{% endfor %}</div></div>{% endif %}
+<div class="btns">{% if p.github_url %}<a class="pill" href="{{ p.github_url }}" target="_blank" rel="noopener">GitHub repository</a>{% endif %}
+{% if p.live_url %}<a class="pill primary" href="{{ p.live_url }}" target="_blank" rel="noopener">Live deployment</a>{% endif %}</div></main>{% endblock %}

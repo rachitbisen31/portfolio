@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% block body %}<main id="top">
+<section class="hero"><div class="wrap two">
+<div><h1>Hi, I'm {{ s.name }}.</h1>
+<p class="typed" id="typed" data-text="Computer Science Engineering Student | IoT Enthusiast | Python Developer"></p>
+<div class="btns">{% if has_resume %}<a class="pill primary magnetic" href="/resume">Download Resume</a>{% endif %}
+<a class="pill magnetic" href="#projects">Explore My Projects</a><a class="pill magnetic" href="#contact">Contact Me</a></div></div>
+<aside class="glass card profile"><div class="avatar"><img src="/static/img/profile.jpeg"alt="Profile"></div><h3>{{ s.name }}</h3><p>CSE (IoT), GH Raisoni College of Engineering</p></aside></div></section>
+
+<section id="about" class="wrap reveal"><h2>About me</h2><div class="grid">
+<div class="glass card"><h3>Introduction</h3><p>{{ s.about }}</p></div>
+<div class="glass card"><h3>Academic background</h3><p>{{ s.academics }}</p></div>
+<div class="glass card"><h3>Technical interests</h3><p>{{ s.interests }}</p></div>
+<div class="glass card"><h3>Career goals</h3><p>{{ s.goals }}</p></div>
+<div class="glass card"><h3>Development journey</h3><p>{{ s.journey }}</p></div></div></section>
+
+<section id="skills" class="wrap reveal"><h2>Technical skills</h2><div class="grid skills">
+{% for k in ["Python","HTML5","CSS3","JavaScript","Data Structures and Algorithms","IoT Fundamentals","Database Management","Flask"] %}
+<div class="glass card skill"><span class="bar"></span><h3>{{ k }}</h3></div>{% endfor %}</div></section>
+
+<section id="projects" class="wrap reveal"><h2>Projects</h2><div class="grid projects">
+{% for p in projects %}<article class="glass card project tilt">
+<div class="thumb" {% if p.image_url %}style="background-image:url('{{ p.image_url }}')"{% endif %}>{% if not p.image_url %}No image yet{% endif %}</div>
+{% if p.is_placeholder %}<span class="tag warn">Placeholder: not a real project</span>{% endif %}
+<h3>{{ p.title }}</h3><p>{{ p.summary }}</p>
+<div class="chips">{% for t in p.tech.split(',') if t.strip() %}<span class="chip">{{ t.strip() }}</span>{% endfor %}</div>
+<div class="btns">{% if p.github_url %}<a class="pill sm" href="{{ p.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+{% if p.live_url %}<a class="pill sm" href="{{ p.live_url }}" target="_blank" rel="noopener">Live demo</a>{% endif %}
+<a class="pill sm primary" href="{{ url_for('project', pid=p.id) }}">View details</a></div></article>{% endfor %}</div></section>
+
+<section id="education" class="wrap reveal"><h2>Education</h2><div class="timeline"><div class="glass card node">
+<h3>GH Raisoni College of Engineering</h3><p>Computer Science Engineering (IoT)</p><p>CGPA: 7.02</p></div></div></section>
+
+<section id="resume" class="wrap reveal"><h2>Resume</h2><div class="glass card">
+{% if has_resume %}<iframe src="/static/resume.pdf" title="Resume preview" class="pdf"></iframe><a class="pill primary" href="/resume">Download PDF</a>
+{% else %}<p>Add your PDF at <code>static/resume.pdf</code> to enable preview and download.</p>{% endif %}</div></section>
+
+<section id="contact" class="wrap reveal"><h2>Contact</h2>
+<form id="cform" class="glass card form" novalidate>
+<label>Full name<input name="name" required maxlength="120"></label>
+<label>Email address<input name="email" type="email" required></label>
+<label>Subject<input name="subject" required maxlength="200"></label>
+<label>Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+<button class="pill primary" id="send"><span class="spin"></span><span>Send message</span></button></form></section>
+<footer class="wrap foot">© {{ s.name }}</footer></main>{% endblock %}

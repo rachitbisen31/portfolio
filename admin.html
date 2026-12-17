@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}{% block body %}
+<main class="wrap detail" data-csrf="{{ csrf }}" id="admin"><h1>Dashboard</h1><a class="pill sm" href="/admin/logout">Sign out</a>
+<div class="glass card"><h3>Projects</h3><div id="plist"></div><button class="pill primary sm" id="newp">Add project</button></div>
+<form id="pform" class="glass card form" hidden><h3 id="ptitle">Project</h3><input type="hidden" name="id">
+<label>Title<input name="title" required></label><label>Summary<textarea name="summary" rows="3"></textarea></label>
+<label>Problem statement<textarea name="problem" rows="2"></textarea></label><label>Solution<textarea name="solution" rows="2"></textarea></label>
+<label>Features (one per line)<textarea name="features" rows="3"></textarea></label><label>Technologies (comma separated)<input name="tech"></label>
+<label>Thumbnail image URL<input name="image_url"></label><label>Screenshot URLs (one per line)<textarea name="screenshots" rows="2"></textarea></label>
+<label>GitHub URL<input name="github_url"></label><label>Live demo URL<input name="live_url"></label>
+<label class="chk"><input type="checkbox" name="is_placeholder"> This is a placeholder, not a real project</label>
+<button class="pill primary">Save project</button></form>
+<form id="sform" class="glass card form"><h3>Portfolio information</h3>
+{% for k in ["name","about","academics","interests","goals","journey"] %}<label>{{ k|capitalize }}<textarea name="{{ k }}" rows="2">{{ s[k] }}</textarea></label>{% endfor %}
+<button class="pill primary">Save information</button></form>
+<div class="glass card"><h3>Contact messages</h3><div id="msgs">Loading...</div></div></main>{% endblock %}
